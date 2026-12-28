@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quart-nano-pay"
+version = "0.1.0"
+description = "Nano (XNO) pay-per-request for Quart routes, checked against your own Nano node"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["quart>=0.19", "httpx>=0.27"]
+keywords = ["quart", "asgi", "nano", "xno", "x402", "payments", "402"]
+classifiers = ["Framework :: AsyncIO", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
+
+[project.urls]
+Source = "https://github.com/dhyabi2/quart-nano-pay"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
